@@ -384,7 +384,13 @@ function drawFulltime(ctx, state) {
   ctx.fillText(`Neon Strikers ${state.score.home} — ${state.score.away} Solar Rovers`, CANVAS_W / 2, 330);
   ctx.font = '20px sans-serif';
   ctx.fillStyle = '#cfe8ff';
-  ctx.fillText(`Passes ${state.stats.passes}   •   Shots ${state.stats.shots}   •   Tackles ${state.stats.tackles}`, CANVAS_W / 2, 390);
+  const statsLine = `Passes ${state.stats.passes}   •   Shots ${state.stats.shots}   •   Tackles ${state.stats.tackles}`;
+  const sw = ctx.measureText(statsLine).width;
+  ctx.fillStyle = 'rgba(8,18,32,0.8)';
+  roundRect(ctx, CANVAS_W / 2 - sw / 2 - 18, 368, sw + 36, 40, 10);
+  ctx.fill();
+  ctx.fillStyle = '#cfe8ff';
+  ctx.fillText(statsLine, CANVAS_W / 2, 390);
   if (state.result === 'win' && state.difficultyIndex < 2) {
     ctx.fillStyle = '#ffd23f';
     ctx.font = 'bold 24px sans-serif';

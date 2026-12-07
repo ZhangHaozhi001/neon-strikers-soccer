@@ -65,7 +65,7 @@ export function applyScene(state, name) {
     state.message = 'GOAL! NEON STRIKERS SCORE!';
     state.messageTimer = 999;
     state.crowdEnergy = 1;
-    state.crowdJump = 999;
+    state.crowdJump = 1.6; // same jump as a real goal (world.js), not 999: the crowd must stay on screen
     state.ball.x = PITCH.x + PITCH.w + 12;
     state.ball.y = CENTER.y + 10;
     state.ball.z = 0;

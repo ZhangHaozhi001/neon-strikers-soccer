@@ -239,10 +239,8 @@ function updateBall(state, dt) {
   b.x += b.vx * dt;
   b.y += b.vy * dt;
   b.z += b.vz * dt;
-  if (b.z > 0) {
-    b.vz -= 900 * dt; // gravity pulls the lifted ball back down
-    if (b.z <= 0) { b.z = 0; b.vz = 0; }
-  }
+  if (b.z > 0) b.vz -= 900 * dt; // gravity pulls the lifted ball back down
+  if (b.z <= 0) { b.z = 0; b.vz = 0; } // landed: never sink below the pitch
   const friction = b.z > 0 ? 0.55 : 1.6;
   b.vx -= b.vx * friction * dt;
   b.vy -= b.vy * friction * dt;
